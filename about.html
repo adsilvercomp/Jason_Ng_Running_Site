@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Jason Ng · GCL Distance-Run</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Hero ---- */
+    .about-hero {
+      position: relative;
+      height: 520px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .about-hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top;
+    }
+    .about-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,59,122,0.85) 0%, rgba(13,59,122,0.3) 55%, transparent 100%);
+    }
+    .about-hero-content {
+      position: relative; z-index: 1;
+      padding: 40px 48px;
+      color: var(--white);
+    }
+    .about-hero-content .section-label { color: rgba(255,255,255,0.7); }
+    .about-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .about-hero-content h1 em {
+      display: block; font-style: normal;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.45em; font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+
+    /* ---- Bio section ---- */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px; align-items: start;
+    }
+    .bio-text p { color: var(--slate); font-size: 1.05rem; line-height: 1.8; margin-bottom: 18px; }
+    .bio-text p:last-child { margin-bottom: 0; }
+
+    /* ---- Creds ---- */
+    .cred-card {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .cred-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700; color: var(--blue-dark);
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .cred-card p { font-size: 0.9rem; color: var(--slate); }
+
+    /* ---- Photo grid ---- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-top: 8px;
+    }
+    .photo-grid img {
+      width: 100%; aspect-ratio: 1/1;
+      object-fit: cover; border-radius: var(--radius);
+      transition: transform 0.3s ease;
+    }
+    .photo-grid img:hover { transform: scale(1.03); }
+    .photo-grid img.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    /* ---- Race log ---- */
+    .races-section { background: var(--off-white); }
+    .race-table { width: 100%; border-collapse: collapse; margin-top: 32px; }
+    .race-table th {
+      font-family: var(--font-display); font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); padding: 0 16px 12px 0;
+      text-align: left; border-bottom: 2px solid var(--rule);
+    }
+    .race-table td {
+      padding: 12px 16px 12px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem; color: var(--slate);
+      vertical-align: top;
+    }
+    .race-table tr:last-child td { border-bottom: none; }
+    .race-cat {
+      font-family: var(--font-display); font-weight: 700;
+      letter-spacing: 0.04em; color: var(--blue-dark);
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--blue); color: var(--white);
+      font-family: var(--font-display); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; margin-left: 8px;
+      vertical-align: middle;
+    }
+    .badge-gold { background: var(--gold); }
+
+    @media (max-width: 900px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .photo-grid img.wide { grid-column: span 2; }
+      .about-hero { height: 380px; }
+      .about-hero-content { padding: 28px 20px; }
+    }
+    @media (max-width: 600px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-grid img.wide { grid-column: span 1; aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo.jpeg" alt="GCL Distance-Run logo" />
+    <div class="nav-logo-text">
+      GCL Distance-Run
+      <span>Running Coach</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="waiver.html" class="nav-cta">Coaching Waiver</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <img src="images/jason-track-landscape.jpeg" alt="Jason Ng running on track" />
+  <div class="about-hero-content">
+    <div class="section-label">Your Coach</div>
+    <h1>Jason Ng<em>GCL Distance-Run</em></h1>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="section">
+  <div class="section-inner">
+    <div class="bio-grid">
+      <div class="bio-text">
+        <div class="section-label">About Jason</div>
+        <div class="divider"></div>
+        <p>Jason Ng is a certified distance running coach and competitive masters-category runner based in the Greater Vancouver area. He began his running journey in his late 30s and has since achieved consistent, measurable improvement season after season — proof that dedication, smart training, and the right coaching make all the difference.</p>
+        <p>With over 6 years of distance running experience and more than 25 races across every major distance, Jason brings both first-hand competitive knowledge and formal coaching methodology to every athlete he works with. He was formerly trained under coach Jerry Ziak of Quality Pathway Run Coaching, based in Vancouver, BC.</p>
+        <p>Jason is passionate about the sport and about sharing his running journey with others. Whether you're targeting your first 5K or chasing a marathon PR, Jason coaches runners at all levels with an emphasis on sustainable progress and injury prevention.</p>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Years Running</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">25+</span>
+            <span class="stat-label">Races Competed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">7×</span>
+            <span class="stat-label">Marathon Finisher</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2:57</span>
+            <span class="stat-label">Boston 2025 (Masters)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credentials sidebar -->
+      <div class="credentials">
+        <div class="section-label">Certifications</div>
+        <div class="divider"></div>
+        <div class="cred-card">
+          <h4>VDOT O2 Distance Coaching</h4>
+          <p>Certified distance running coach under the VDOT O2 methodology.</p>
+        </div>
+        <div class="cred-card">
+          <h4>McMillan Coaching Certification</h4>
+          <p>Trained in the McMillan Running method for pace-based periodization.</p>
+        </div>
+        <div class="cred-card">
+          <h4>UESCA Endurance Sports Nutrition</h4>
+          <p>United Endurance Sports Coaching Academy certified in endurance nutrition.</p>
+        </div>
+        <div class="cred-card">
+          <h4>Formerly Trained Under</h4>
+          <p>Jerry Ziak — Quality Pathway Run Coaching, Vancouver BC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GRID -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-inner">
+    <div class="section-label">Race Moments</div>
+    <div class="divider"></div>
+    <div class="photo-grid">
+      <img src="images/group-run-mural.jpeg" alt="Group run in Vancouver" class="wide" />
+      <img src="images/tokyo-finishers.jpeg" alt="Tokyo Marathon 2026 finishers" />
+      <img src="images/race-finish.jpeg" alt="Race finish line" />
+      <img src="images/tokyo-medal.jpeg" alt="Tokyo Marathon 2026 medal" />
+      <img src="images/icebreaker-medals.jpeg" alt="Steveston Icebreaker medals" />
+    </div>
+  </div>
+</section>
+
+<!-- RACE LOG -->
+<section class="section races-section">
+  <div class="section-inner">
+    <div class="section-label">Competition Record</div>
+    <h2 class="section-title">Race History</h2>
+    <table class="race-table">
+      <thead>
+        <tr>
+          <th>Distance</th>
+          <th>Races</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="race-cat">Marathon</td>
+          <td>
+            BMO Vancouver (2022)
+            <span class="badge">5 total</span><br/>
+            NYC (2022) &nbsp;·&nbsp; Victoria (2023) &nbsp;·&nbsp; Chicago (2024)<br/>
+            Boston (2025) <span class="badge badge-gold">2:57 Masters</span>
+            &nbsp;·&nbsp; Tokyo (2026)
+          </td>
+        </tr>
+        <tr>
+          <td class="race-cat">Half Marathon</td>
+          <td>
+            RVM Victoria (2021) &nbsp;·&nbsp; First Half (2022, 2023, 2024)<br/>
+            Vancouver Half (2022) &nbsp;·&nbsp; BMO Vancouver (2023) &nbsp;·&nbsp; Fort Langley Half (2023)
+            <span class="badge">7 total</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="race-cat">10K</td>
+          <td>
+            Great Trek (2021) &nbsp;·&nbsp; Summerfast (2022, 2023, 2024)<br/>
+            Eastside 10K (2022) &nbsp;·&nbsp; Vancouver Sun Run (2023, 2024)
+            <span class="badge">7 total</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="race-cat">8K</td>
+          <td>Steveston Ice Breaker (2022, 2023, 2024) <span class="badge">3 total</span></td>
+        </tr>
+        <tr>
+          <td class="race-cat">5K</td>
+          <td>BMO (2024) &nbsp;·&nbsp; St. Patrick's (2025) <span class="badge">2 total</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background: var(--blue); text-align: center;">
+  <div class="section-inner">
+    <div class="section-label" style="color: rgba(255,255,255,0.65);">Ready to Train?</div>
+    <h2 class="section-title" style="color: var(--white); margin-bottom: 12px;">Start Your Journey with Jason</h2>
+    <p style="color: rgba(255,255,255,0.8); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto;">
+      Whether you're new to running or chasing your next PR, Jason will build a plan around your goals.
+    </p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="services.html" class="btn btn-outline">View Services</a>
+      <a href="waiver.html" class="btn" style="background: var(--white); color: var(--blue);">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-text">GCL Distance-Run<span>Running Coach · Vancouver, BC</span></div>
+      <p style="margin-top:12px;">Helping runners of all levels achieve their goals through smart training and personalized coaching.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Jason</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="waiver.html">Coaching Waiver</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="waiver.html">Start Coaching</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 GCL Distance-Run · Jason Ng. All rights reserved.
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

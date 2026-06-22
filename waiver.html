@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coaching Waiver · GCL Distance-Run</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .waiver-layout {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 64px; align-items: start;
+      max-width: 1100px; margin: 0 auto;
+      padding: 72px 32px;
+    }
+
+    /* ---- Legal text ---- */
+    .legal h2 {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue-dark); margin-bottom: 12px; margin-top: 32px;
+    }
+    .legal h2:first-child { margin-top: 0; }
+    .legal p {
+      font-size: 0.95rem; color: var(--slate);
+      line-height: 1.8; margin-bottom: 14px;
+    }
+    .legal .retain-note {
+      font-style: italic; color: var(--muted);
+      border-left: 3px solid var(--rule);
+      padding-left: 16px; margin-top: 24px;
+    }
+
+    /* ---- Form card ---- */
+    .waiver-form-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(21,101,192,0.13);
+      border: 1px solid var(--rule);
+      padding: 36px;
+      position: sticky; top: 90px;
+    }
+    .waiver-form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 800;
+      text-transform: uppercase; color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .waiver-form-card .subtitle {
+      font-size: 0.875rem; color: var(--muted); margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--slate); margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-body); font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      background: var(--white);
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%236B7280'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .checkbox-group {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--blue-light); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 20px;
+    }
+    .checkbox-group input[type="checkbox"] {
+      flex-shrink: 0; width: 18px; height: 18px;
+      margin-top: 2px; accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: 0.875rem; color: var(--slate);
+      line-height: 1.5; cursor: pointer;
+      text-transform: none; letter-spacing: 0; font-weight: 400;
+      margin: 0;
+    }
+    .checkbox-group label strong { color: var(--ink); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: var(--font-display); font-size: 1.05rem;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 14px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .submit-btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(21,101,192,0.35);
+    }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      text-align: center; padding: 20px 0;
+    }
+    .success-msg .check-icon {
+      width: 56px; height: 56px;
+      background: #16A34A; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem; color: white;
+    }
+    .success-msg h4 {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 800; color: var(--ink); margin-bottom: 8px;
+    }
+    .success-msg p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ---- Page header ---- */
+    .waiver-page-header {
+      background: var(--blue-dark); padding: 52px 48px 40px;
+      color: var(--white);
+    }
+    .waiver-page-header .section-label { color: rgba(255,255,255,0.6); }
+    .waiver-page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800; text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .waiver-page-header p {
+      margin-top: 12px; color: rgba(255,255,255,0.72);
+      max-width: 560px; font-size: 1rem; line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .waiver-layout { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px; }
+      .waiver-form-card { position: static; }
+      .waiver-page-header { padding: 40px 20px 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo.jpeg" alt="GCL Distance-Run logo" />
+    <div class="nav-logo-text">
+      GCL Distance-Run
+      <span>Running Coach</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="waiver.html" class="nav-cta">Coaching Waiver</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="waiver-page-header">
+  <div class="section-label">Get Started</div>
+  <h1>Coaching Waiver</h1>
+  <p>Complete the waiver below to begin your coaching journey with GCL Distance-Run. Please read the full release of liability before signing.</p>
+</div>
+
+<!-- WAIVER + FORM -->
+<div class="waiver-layout">
+
+  <!-- Legal text -->
+  <div class="legal">
+    <div class="section-label">Legal Agreement</div>
+    <div class="divider"></div>
+
+    <h2>General Release of Liability</h2>
+    <p>I hereby contract Jason Ng of GCL Distance-Run, as my personal running coach. I agree to pay for coaching services as agreed upon. I understand that ALL services I require are to be billed and paid for up front before I receive said services.</p>
+
+    <h2>Waiver and Release from Liability</h2>
+    <p>In consideration of GCL Distance-Run for the purposes of improving my fitness, I hereby attest that I am in good health, that my statements in the Initial Consultation are accurate to the best of my knowledge, and that my physical condition has been verified by a licensed medical doctor.</p>
+    <p>I fully understand the risk inherent in such a fitness/running program and accept for myself, my heirs, and my personal representatives full responsibility for personal bodily injury, death, or property losses that may occur as a result of my being a part of this program or engaging in training sessions.</p>
+    <p>I hereby indemnify and save and hold harmless my coach (Jason Ng) and GCL Distance-Run from any loss, liability, damage and cost I may incur due to my participation in this program.</p>
+    <p>I have read and voluntarily signed this waiver and release from liability, and further agree that no oral representations, statements or inducements apart from the foregoing written agreement have been made.</p>
+
+    <p class="retain-note">Please retain a copy of this document for your own records.</p>
+  </div>
+
+  <!-- Form card -->
+  <div class="waiver-form-card">
+    <h3>Complete Waiver</h3>
+    <p class="subtitle">I agree to the above Contract and Release from Liability.</p>
+
+    <form id="waiverForm" novalidate>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="Jane" required />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="Smith" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="(604) 555-0100" />
+      </div>
+
+      <div class="form-group">
+        <label for="service">Coaching Service</label>
+        <select id="service" required>
+          <option value="" disabled selected>Select a service…</option>
+          <option value="1on1">1-on-1 Distance Coaching — $150/month</option>
+          <option value="plan">Custom Written Training Plan — $30/week</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="goal">Your Goal / Target Race</label>
+        <textarea id="goal" placeholder="e.g. Sub-4 hour marathon at BMO Vancouver 2027…"></textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="agree" required />
+        <label for="agree">
+          <strong>I agree</strong> to the General Release of Liability and Waiver above. I confirm I am in good health and have been cleared by a licensed medical doctor for physical activity.
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Waiver</button>
+
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check-icon">✓</div>
+      <h4>Waiver Received!</h4>
+      <p>Thank you — Jason will be in touch shortly to book your pre-plan consultation.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-text">GCL Distance-Run<span>Running Coach · Vancouver, BC</span></div>
+      <p style="margin-top:12px;">Helping runners of all levels achieve their goals through smart training and personalized coaching.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Jason</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="waiver.html">Coaching Waiver</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="waiver.html">Start Coaching</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 GCL Distance-Run · Jason Ng. All rights reserved.
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script>
+  document.getElementById('waiverForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const agree = document.getElementById('agree');
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+
+    if (!firstName || !email || !service || !agree.checked) {
+      alert('Please fill in all required fields and agree to the waiver.');
+      return;
+    }
+
+    // Hide form, show success
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+</script>
+</body>
+</html>

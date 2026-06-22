@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCL Distance-Run · Personal Running Coach</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Hero ---- */
+    .hero {
+      position: relative; height: 92vh; min-height: 560px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero img.hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center 30%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(13,59,122,0.88) 0%, rgba(13,59,122,0.45) 55%, rgba(0,0,0,0.1) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 0 56px; max-width: 740px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800; line-height: 0.95;
+      text-transform: uppercase; color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      display: block; font-style: normal;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.5em;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: rgba(255,255,255,0.8);
+      line-height: 1.65; max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ---- Marquee strip ---- */
+    .marquee-strip {
+      background: var(--blue); color: var(--white);
+      padding: 12px 0; overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; gap: 48px;
+      white-space: nowrap;
+      animation: marquee 24s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      flex-shrink: 0;
+    }
+    .marquee-dot {
+      display: inline-block; width: 5px; height: 5px;
+      background: rgba(255,255,255,0.4); border-radius: 50%;
+      margin: 0 12px; vertical-align: middle;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---- Stats strip ---- */
+    .stats-strip {
+      background: var(--blue-dark); padding: 40px 32px;
+    }
+    .stats-strip-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 24px;
+    }
+    .stats-strip .stat { text-align: center; }
+    .stats-strip .stat-num { font-size: 3rem; color: var(--white); }
+    .stats-strip .stat-label { color: rgba(255,255,255,0.55); }
+
+    /* ---- Feature section ---- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .feature-card {
+      padding: 32px 28px;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .feature-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 28px rgba(21,101,192,0.12);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      font-size: 2rem; margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--ink); margin-bottom: 10px;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ---- Split section ---- */
+    .split-section {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .split-img { overflow: hidden; background: var(--off-white); }
+    .split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .split-content {
+      background: var(--off-white);
+      padding: 72px 56px; display: flex;
+      flex-direction: column; justify-content: flex-start;
+    }
+    .split-content .section-label { margin-bottom: 10px; }
+
+    /* ---- Services preview ---- */
+    .services-preview {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 48px;
+    }
+    .service-preview-card {
+      border-radius: 10px; overflow: hidden;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .service-preview-card .spcard-header {
+      background: var(--blue-dark); padding: 24px 28px;
+    }
+    .service-preview-card .spcard-header h3 {
+      font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 800; text-transform: uppercase; color: var(--white);
+    }
+    .service-preview-card .spcard-header .price {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 800; color: rgba(255,255,255,0.75);
+      margin-top: 8px;
+    }
+    .service-preview-card .spcard-body {
+      background: var(--white); padding: 24px 28px; flex: 1;
+    }
+    .service-preview-card .spcard-body ul {
+      list-style: none; display: flex; flex-direction: column; gap: 8px;
+    }
+    .service-preview-card .spcard-body li {
+      font-size: 0.9rem; color: var(--slate);
+      padding-left: 16px; position: relative;
+    }
+    .service-preview-card .spcard-body li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--blue); font-weight: 700;
+    }
+    .service-preview-card .spcard-body a {
+      display: inline-block; margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content { padding: 0 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .split-section { grid-template-columns: 1fr; }
+      .split-img { height: 280px; }
+      .split-content { padding: 48px 24px; }
+      .services-preview { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo.jpeg" alt="GCL Distance-Run logo" />
+    <div class="nav-logo-text">
+      GCL Distance-Run
+      <span>Running Coach</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="waiver.html" class="nav-cta">Coaching Waiver</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="images/group-run-mural.jpeg" alt="Runners training together" class="hero-bg" />
+  <div class="hero-content">
+    <div class="hero-eyebrow">GCL Distance-Run · Vancouver, BC</div>
+    <h1 class="hero-title">
+      Run Farther.<br/>Run Smarter.
+      <em>Personalized Distance Coaching</em>
+    </h1>
+    <p class="hero-sub">
+      Certified running coach Jason Ng builds individualized training plans for runners at every level — from first-timers to masters competitors — with a focus on performance and injury prevention.
+    </p>
+    <div class="hero-actions">
+      <a href="services.html" class="btn btn-primary">View Services</a>
+      <a href="waiver.html" class="btn btn-outline">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Boston Marathon 2025<span class="marquee-dot"></span></span>
+    <span class="marquee-item">2:57 Masters Finisher<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tokyo Marathon 2026<span class="marquee-dot"></span></span>
+    <span class="marquee-item">NYC Marathon<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Chicago Marathon<span class="marquee-dot"></span></span>
+    <span class="marquee-item">VDOT O2 Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">McMillan Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">UESCA Nutrition Certified<span class="marquee-dot"></span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Boston Marathon 2025<span class="marquee-dot"></span></span>
+    <span class="marquee-item">2:57 Masters Finisher<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tokyo Marathon 2026<span class="marquee-dot"></span></span>
+    <span class="marquee-item">NYC Marathon<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Chicago Marathon<span class="marquee-dot"></span></span>
+    <span class="marquee-item">VDOT O2 Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">McMillan Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">UESCA Nutrition Certified<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat">
+      <div class="stat-num">7×</div>
+      <div class="stat-label">Marathon Finisher</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Races Competed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2:57</div>
+      <div class="stat-label">Boston Masters PR</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Coaching Certifications</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT JASON OFFERS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Why Train With Jason</div>
+    <h2 class="section-title">Coaching Grounded in<br/>Real Racing Experience</h2>
+    <p class="section-sub">Jason didn't start running until his late 30s — which means he genuinely understands the journey, the setbacks, and the breakthroughs. He brings that perspective to every athlete he coaches.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Personalized Plans</h3>
+        <p>No cookie-cutter programs. Every schedule is written specifically for your fitness level, goal race, and weekly availability.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Injury Prevention</h3>
+        <p>Smart load management and recovery protocols keep you on the road longer — because the best training week is one you can actually complete.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🥗</div>
+        <h3>Nutrition Guidance</h3>
+        <p>Certified in endurance sports nutrition, Jason integrates fueling strategy so you have energy when it counts most.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Race Strategy</h3>
+        <p>Pre-race planning and pacing strategy tailored to your course, conditions, and fitness — so you run a smart race, not just a hard one.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Post-Race Analysis</h3>
+        <p>What worked? What didn't? Every race is reviewed so your next training block is smarter than the last.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Ongoing Communication</h3>
+        <p>With 1-on-1 coaching, you have direct access to Jason throughout your training cycle for adjustments and support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SPLIT -->
+<section class="split-section">
+  <div class="split-img">
+    <img src="images/jason-track.jpeg" alt="Jason Ng on the track" />
+  </div>
+  <div class="split-content">
+    <div class="section-label">Meet Your Coach</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Jason Ng</h2>
+    <p style="color: var(--slate); font-size: 1rem; line-height: 1.75; margin-bottom: 24px;">
+      A masters-category distance runner who became an avid runner in his late 30s and has achieved consistent race improvement every year since. Boston. Chicago. NYC. Tokyo. Jason has raced — and learned — on the world's biggest stages.
+    </p>
+    <div class="stats-row" style="margin-bottom: 28px;">
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">World Majors</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Certifications</span></div>
+    </div>
+    <a href="about.html" class="btn btn-outline-blue">Full Bio</a>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section" style="background: var(--off-white);">
+  <div class="section-inner">
+    <div class="section-label">Coaching Options</div>
+    <h2 class="section-title">Choose Your Path</h2>
+    <div class="services-preview">
+      <div class="service-preview-card">
+        <div class="spcard-header">
+          <h3>1-on-1 Distance Coaching</h3>
+          <div class="price">$150 / month</div>
+        </div>
+        <div class="spcard-body">
+          <ul>
+            <li>Weekly tailor-made training schedule</li>
+            <li>In-person coaching session (within proximity)</li>
+            <li>Ongoing coach–athlete communication</li>
+            <li>Injury prevention &amp; nutrition advice</li>
+            <li>Pre-race strategy &amp; post-race analysis</li>
+          </ul>
+          <a href="services.html" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+      <div class="service-preview-card">
+        <div class="spcard-header" style="background: var(--slate);">
+          <h3>Custom Written Plan</h3>
+          <div class="price">$30 / week</div>
+        </div>
+        <div class="spcard-body">
+          <ul>
+            <li>8–20 week custom training block</li>
+            <li>Built around your target "A" race</li>
+            <li>Tailored for your specific fitness level</li>
+            <li>One-time pre-plan consultation included</li>
+          </ul>
+          <a href="services.html" class="btn btn-outline-blue">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section" style="background: var(--blue); text-align: center;">
+  <div class="section-inner">
+    <div class="section-label" style="color: rgba(255,255,255,0.6);">Take the First Step</div>
+    <h2 class="section-title" style="color: var(--white); margin-bottom: 12px;">Ready to Start Training?</h2>
+    <p style="color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; font-size: 1.05rem;">
+      Fill out the coaching waiver and Jason will be in touch to book your pre-plan consultation.
+    </p>
+    <a href="waiver.html" class="btn" style="background: var(--white); color: var(--blue); font-size: 1.1rem; padding: 16px 44px;">Complete the Waiver</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-text">GCL Distance-Run<span>Running Coach · Vancouver, BC</span></div>
+      <p style="margin-top:12px;">Helping runners of all levels achieve their goals through smart training and personalized coaching.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Jason</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="waiver.html">Coaching Waiver</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Get Started</h4>
+      <ul>
+        <li><a href="waiver.html">Coaching Waiver</a></li>
+        <li><a href="services.html">View Pricing</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 GCL Distance-Run · Jason Ng. All rights reserved.
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>
